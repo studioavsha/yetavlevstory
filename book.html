@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>סיפורים מהלב · Yetav Lev Halevy</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500&family=Assistant:wght@400;600&display=swap">
+<style>@page{size:A5;margin:18mm 16mm 20mm}body{font:11.5pt/1.6 "Frank Ruhl Libre",Georgia,serif;color:#1b1a1f;margin:0}
+.cover,.ded{min-height:170mm;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;page-break-after:always}
+.cover small{font-family:Assistant,sans-serif;color:#5d5a60;font-size:10pt}.cover h1{font-weight:500;font-size:30pt;margin:10mm 0 3mm;line-height:1.1}.cover p{font-size:15pt;color:#5d5a60;margin:0}
+.story{page-break-before:always}.story h2{font-weight:500;font-size:16pt;margin:0 0 2mm}.by{font-family:Assistant,sans-serif;color:#5d5a60;font-size:10pt;margin:0 0 6mm}
+.story p{margin:0 0 3.5mm;orphans:3;widows:3}img{max-width:100%;max-height:90mm;display:block;margin:0 auto 6mm}
+.tools{position:sticky;top:0;background:#fefae0;padding:12px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-family:Assistant,sans-serif;border-bottom:1px solid #e6e0c4}
+.tools button{font:600 16px Assistant,sans-serif;min-height:44px;padding:0 20px;border-radius:999px;border:0;background:#d4a373;color:#2b2418;cursor:pointer}
+@media screen{.inner{max-width:148mm;margin:20px auto;padding:0 16px}.cover,.ded{min-height:60vh}}
+@media print{.tools{display:none}}</style></head><body>
+<div class="tools"><button type="button" onclick="print()">הדפסה / שמירה כ־PDF</button><span>Print / Save as PDF</span></div>
+<div class="inner">
+<div class="cover"><small>לזכרו של · In memory of</small><h1>רפ״ק ייטב לב הלוי</h1><p>Yetav Lev Halevy</p></div>
+<div class="ded"><p dir="rtl">הספר הזה נכתב בידי האנשים שאהבו אותו.</p><p dir="ltr">This book was written by the people who loved him.</p></div>
+<div id="stories"></div></div>
+<script>
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const isHe=s=>/[֐-׿]/.test(String(s).slice(0,400));
+const paras=s=>String(s??"").split(/\n\s*\n|\r?\n/).map(p=>p.trim()).filter(Boolean);
+const safeImg=u=>/^photos\/[\w.-]+$/.test(String(u||""))?u:"";
+fetch("stories.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{
+  document.getElementById("stories").innerHTML=(j.stories||[]).filter(s=>s&&s.text).map(s=>{
+    const d=isHe(s.text)?"rtl":"ltr";
+    const imgs=(Array.isArray(s.photos)?s.photos:[]).map(safeImg).filter(Boolean);
+    return `<section class="story" dir="${d}" lang="${d==="rtl"?"he":"en"}">${imgs.map(u=>`<img src="${esc(u)}" alt="">`).join("")}<h2>${esc(s.name)}</h2>${s.relation?`<p class="by">${esc(s.relation)}</p>`:""}${paras(s.text).map(p=>`<p>${esc(p)}</p>`).join("")}</section>`;
+  }).join("");
+}).catch(()=>{});
+</script></body></html>

@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yetav Lev Halevy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700&family=Frank+Ruhl+Libre:wght@400;500&family=Assistant:wght@400;600&display=swap">
+<style>
+/* Colourful remembrance: sea blue opening with rotating photos, sun yellow, coral and mint accents */
+:root{color-scheme:light;--bg:#fefae0;--ink:#3b3a2c;--soft:#6e6b55;--head:#e9edc9;--hero:#e9edc9;--sand:#faedcd;--sage:#ccd5ae;--caramel:#d4a373;--deep:#5c6b3c;--warm:#a8703a;--stone2:#e6e0c4;--blue:#5c6b3c;--rule:#e6e0c4;--card:#fffdf3}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Heebo,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Heebo,"Segoe UI",Arial,sans-serif;font-weight:600;line-height:1.1;letter-spacing:-.015em;margin:0;text-wrap:balance}
+a{color:var(--blue)}
+button,.btn{font:500 16px/1 Heebo,sans-serif;min-height:44px;padding:0 20px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+button:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.btn[aria-disabled=true]{opacity:.55;cursor:default}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin-inline:auto}
+header.top{position:sticky;top:0;z-index:5;background:var(--head);color:var(--ink);border-bottom:1px solid var(--sage)}
+header.top .brand{color:var(--deep)}header.top nav a{color:var(--ink)}
+header.top #langBtn{color:var(--ink);border-color:var(--ink)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;max-width:1180px;margin-inline:auto;padding:10px max(5vw,16px)}
+.brand{font-weight:600;font-size:18px;margin-inline-end:auto;color:var(--ink);text-decoration:none}
+nav a{color:var(--ink);text-decoration:none;padding:10px 4px;font-weight:600}
+nav a[aria-current=page]{box-shadow:inset 0 -3px var(--caramel)}
+nav{display:flex;gap:14px;flex-wrap:wrap}
+#langBtn{min-height:40px;padding:0 14px}
+.hero{background:var(--bg);color:var(--ink);text-align:center;padding-top:clamp(40px,6vw,88px)}
+.hero .btn{color:var(--deep);border-color:var(--deep)}
+.hero .btn.main,.btn.main{background:var(--caramel);border-color:var(--caramel);color:#2b2418}
+.hero .btn.main:hover,.btn.main:hover{background:#c08a55;border-color:#c08a55;color:#2b2418}
+.heroGrid{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(32px,5vw,56px);justify-items:center}
+.inmem{color:var(--warm);font-size:18px;font-weight:500;margin:0 0 10px}
+.name{font-family:Heebo,"Segoe UI",Arial,sans-serif;font-size:clamp(48px,8vw,96px);line-height:1.02;color:#c98b4f;font-weight:700;letter-spacing:-.025em;margin:0;text-wrap:balance}
+.sub{font-size:clamp(20px,2.4vw,26px);font-weight:500;color:var(--deep);margin:16px auto 0;max-width:30em;text-wrap:balance}
+.lede{font-size:17px;color:var(--soft);max-width:34em;margin:18px auto 28px}
+.acts{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.hero .acts{justify-content:center}
+.note{font-size:14px;color:var(--soft)}
+.pics{width:min(100%,520px);margin-inline:auto}
+.slides{position:relative;aspect-ratio:4/5;border-radius:16px;overflow:hidden;background:var(--sand);box-shadow:14px 14px 0 var(--sage)}
+[dir=rtl] .slides{box-shadow:-14px 14px 0 var(--sage)}
+.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.4s ease}
+.slides img.on{opacity:1}
+.dots{display:flex;justify-content:center;gap:2px;margin-top:18px}
+.dots button{width:32px;min-height:32px;padding:0;border:0;border-radius:50%;justify-content:center}
+.dots button::after{content:"";width:11px;height:11px;border-radius:50%;border:2px solid var(--deep)}
+.dots button[aria-current=true]::after{background:var(--caramel);border-color:var(--caramel)}
+@media(prefers-reduced-motion:reduce){.slides img{transition:none}}
+.secHead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px;margin-bottom:26px}
+.secHead h2{font-size:clamp(32px,4vw,44px);color:var(--blue)}
+.count{color:var(--soft);margin:6px 0 0}
+#q{font:16px Heebo,sans-serif;min-height:44px;width:min(320px,100%);padding:0 16px;border:1.5px solid var(--rule);border-radius:999px;background:var(--card);color:var(--ink)}
+.stories{columns:2 360px;column-gap:28px}
+.story{break-inside:avoid;display:inline-block;width:calc(100% - 12px);vertical-align:top;position:relative;background:#fffdf3;color:#2b2f22;border:0;border-radius:3px;padding:34px 28px 24px;margin:14px 6px 34px;box-shadow:0 1px 1px #0000000f,0 10px 22px -12px #3b2a1240;transform:rotate(-.7deg);transition:transform .3s ease}
+.story:nth-child(4n+2){background:#faedcd;transform:rotate(.6deg)}.story:nth-child(4n+3){background:#e9edc9;transform:rotate(-.4deg)}.story:nth-child(4n){background:#fefae0;transform:rotate(.8deg)}
+.story:hover{transform:rotate(0)}
+.story::before{content:"";position:absolute;top:-11px;inset-inline-start:calc(50% - 48px);width:96px;height:24px;background:#d4a37370;transform:rotate(-3deg);box-shadow:0 1px 2px #0000001a}
+.story:nth-child(even)::before{background:#ccd5aea8;transform:rotate(2.5deg)}
+.story .rel{color:#62664f}.story .who{color:#5c6b3c}.story .more{color:#8f5f2e}.story footer{border-top-color:#2b2f2220}
+@media(prefers-reduced-motion:reduce){.story{transition:none}}
+.story .text p{margin:0 0 .8em}
+.story footer{border-top:1px solid var(--rule);padding-top:12px;margin-top:6px;font-size:15px}
+.story .who{font-weight:700}
+.story .rel{color:var(--soft)}
+.story img{display:block;max-width:100%;border-radius:4px;margin:0 0 16px}
+.more{background:none;border:0;padding:0;min-height:32px;color:var(--blue);font-size:15px}
+#list .story{cursor:pointer}
+#list .story:focus-visible{outline:3px solid var(--caramel);outline-offset:4px}
+.reader{border:0;padding:16px;background:transparent;width:min(780px,100%);max-width:100vw;max-height:100dvh;overflow:visible;color:#2b2f22}
+.reader::backdrop{background:#fefae0b3;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.reader[open]{animation:pop .28s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+.reader .story{display:block;width:100%;margin:22px 0 0;transform:rotate(-.4deg);padding:0;cursor:auto}
+.reader .story:hover{transform:rotate(-.4deg)}
+.reader .body{max-height:calc(100dvh - 150px);overflow-y:auto;padding:34px clamp(20px,5vw,48px) 26px;overscroll-behavior:contain}
+.reader .text{font-size:18px;line-height:1.75}
+.reader img{max-height:52vh;width:auto;margin-inline:auto}
+.back{background:#fffdf3;color:#5c6b3c;border-color:#5c6b3c;font-weight:600}
+.back:hover{background:#5c6b3c;color:#fffdf3}
+.back .arr::before{content:"→";font-size:18px}
+[dir=ltr] .back .arr::before{content:"←"}
+html.lock{overflow:hidden}
+@media(prefers-reduced-motion:reduce){.reader[open]{animation:none}}
+.empty{border:2px dashed var(--caramel);border-radius:8px;padding:clamp(28px,5vw,56px);text-align:center;max-width:720px;margin:0 auto}
+.empty h3{font-size:28px;margin-bottom:10px;color:var(--deep)}
+.empty p{color:var(--soft);margin:0 auto 20px;max-width:30em}
+.how{background:var(--sand);color:var(--ink)}
+.how a{color:var(--warm)}
+.how .note{color:var(--soft)}
+.how .btn{color:var(--ink);border-color:var(--ink)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:22px}
+.steps div{border-top:3px solid var(--caramel);padding-top:14px}
+.steps h3{font-size:22px;margin-bottom:6px;color:var(--warm)}
+.steps p{margin:0;color:var(--soft)}
+.bookTools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:28px}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:26px}
+.page{aspect-ratio:148/210;background:#fffdf8;color:#1b1a1f;border-radius:2px;box-shadow:0 1px 0 #0001,0 8px 22px -10px #0004;padding:12% 11%;overflow:hidden;position:relative;font-family:"Frank Ruhl Libre",Georgia,serif;font-size:13px;line-height:1.55}
+.page.title{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.page.title b{font-weight:500;font-size:28px;line-height:1.1;display:block}
+.page.title i{font-style:normal;font-size:15px;color:#5d5a60;display:block;margin-top:8px}
+.page .ph{font-size:16px;margin-bottom:8px}
+.page .by{font-family:Assistant,sans-serif;font-size:13px;color:#5d5a60;margin-bottom:10px}
+.page .fade{position:absolute;inset-inline:0;bottom:0;height:30%;background:linear-gradient(transparent,#fffdf8)}
+.page .num{position:absolute;bottom:5%;inset-inline:0;text-align:center;font-size:11px;color:#8a868c;z-index:1}
+.msg{font-size:15px;color:var(--soft);min-height:1.5em}
+footer.site{background:var(--sage);color:var(--deep);font-size:15px}
+[hidden]{display:none!important}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.pics{width:min(100%,340px)}.story{padding:20px}.brand{display:none}.bar{flex-wrap:nowrap;justify-content:space-between;gap:8px;padding-block:6px}nav{gap:10px;flex-wrap:nowrap}nav a{font-size:15px;white-space:nowrap}#langBtn{min-height:36px;padding:0 12px;font-size:14px}}
+.formBox{margin-top:28px;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 8px 22px -14px #3b2a1250}
+.formBox iframe{display:block;width:100%;height:1500px;border:0}
+@media(max-width:600px){.formBox iframe{height:1750px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="bar">
+  <a class="brand" href="#stories" data-t="brand"></a>
+  <nav><a href="#stories" data-t="navStories"></a><a href="#book" data-t="navBook"></a><a href="#share" data-t="navShare"></a></nav>
+  <button id="langBtn" type="button"></button>
+</div></header>
+
+<section class="hero band"><div class="wrap heroGrid solo" id="heroGrid">
+  <div>
+    <h1 class="name" data-t="siteTitle"></h1>
+    <p class="sub" data-t="siteSub"></p>
+    <p class="lede" data-t="lede"></p>
+    <div class="acts"><a class="btn main shareBtn" href="#share" data-t="shareCta"></a><a class="btn" href="#book" data-t="seeBook"></a></div>
+  </div>
+  <div class="pics" id="pics" hidden>
+    <div class="slides" id="slides"></div>
+    <div class="dots" id="dots"></div>
+  </div>
+</div></section>
+
+<main>
+<section class="band" id="storiesView"><div class="wrap">
+  <div class="secHead">
+    <div><h2 data-t="storiesTitle"></h2><p class="count" id="count"></p></div>
+    <input id="q" type="search" autocomplete="off">
+  </div>
+  <div id="list"></div>
+</div></section>
+
+<section class="band" id="bookView" hidden><div class="wrap">
+  <div class="secHead"><div><h2 data-t="bookTitle"></h2><p class="count" data-t="bookSub"></p></div></div>
+  <div class="bookTools"><a class="btn main" id="dl" href="book.html" target="_blank" rel="noopener" data-t="download"></a><span class="msg" data-t="dlHint"></span></div>
+  <div class="shelf" id="shelf"></div>
+</div></section>
+
+<section class="band how" id="share"><div class="wrap">
+  <h2 style="font-size:clamp(30px,3.6vw,40px);color:var(--deep)" data-t="howTitle"></h2>
+  <div class="steps">
+    <div><h3 data-t="s1h"></h3><p data-t="s1p"></p></div>
+    <div><h3 data-t="s2h"></h3><p data-t="s2p"></p></div>
+    <div><h3 data-t="s3h"></h3><p data-t="s3p"></p></div>
+  </div>
+  <div class="formBox" id="form"><iframe id="formFrame" title="טופס שיתוף סיפור" loading="lazy"></iframe></div>
+  <p class="note" style="margin-top:14px"><span data-t="formAlt"></span> <a id="formLink" target="_blank" rel="noopener" data-t="formAltLink"></a></p>
+</div></section>
+</main>
+
+<dialog class="reader" id="reader" aria-labelledby="readerWho"><button class="btn back" id="readerBack" type="button"><span class="arr" aria-hidden="true"></span><span id="backTxt"></span></button><div id="readerNote"></div></dialog>
+
+<footer class="band site"><div class="wrap" data-t="footer"></div></footer>
+
+<script>
+{
+/* ===== Settings: paste the Google Form link between the quotes ===== */
+const FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSfhWswRfNndWTMsjETtdiDztSip1iB5VvqI3Kj1FQ2pMTACbA/viewform";
+
+/* ===== Stories live in stories.json beside this page: {"stories":[{id,name,relation,text,photos:["photos/x.jpg"]}],"skipped":[ids]} ===== */
+let STORIES = [];
+
+const T = {
+  he:{dir:"rtl",brand:"סיפורים מהלב",siteTitle:"״סיפורים מהלב״",siteSub:"מספרים ושומרים סיפורים לזכרו של רפ״ק ייטב לב הלוי",navStories:"סיפורים",navBook:"הספר",navShare:"לשתף סיפור",inMemory:"לזכרו של",lede:"סיפורים על ייטב, מפי האנשים שאהבו אותו. כל סיפור נשמר כאן בשפה שבה נכתב, ויחד הם יהפכו לספר.",shareCta:"לשתף סיפור על ייטב",seeBook:"לעיין בספר",storiesTitle:"סיפורים",search:"חיפוש בסיפורים",count:n=>n===1?"סיפור אחד":`${n} סיפורים`,noMatch:"לא נמצאו סיפורים התואמים לחיפוש.",emptyH:"הסיפור הראשון עוד לא נכתב",emptyP:"כל זיכרון חשוב, גם הקטן ביותר: רגע משותף, משפט שאמר, דבר שהצחיק אותו.",more:"להמשך הסיפור",less:"לקצר",back:"חזרה לכל הסיפורים",bookTitle:"הספר",bookSub:"כך ייראו הסיפורים כשיודפסו, בעמודי A5.",download:"להורדת הספר להדפסה",dlHint:"בעמוד שייפתח בחרו הדפסה ← שמירה כ־PDF.",formAlt:"הטופס לא נטען?",formAltLink:"לפתוח אותו בחלון חדש",dlNo:"ההורדה לא זמינה כאן. פתחו את העמוד בדפדפן במחשב.",dlSaved:"הקובץ נשמר. פתחו אותו ובחרו הדפסה ← שמירה כ־PDF.",bookEmpty:"הסיפורים יופיעו כאן לאחר שייאספו.",howTitle:"איך משתפים סיפור",s1h:"כותבים",s1p:"ממלאים טופס קצר: שם, הקשר לייטב והסיפור עצמו, בעברית או באנגלית. אפשר לצרף תמונה.",s2h:"אנחנו מעלים",s2p:"כל סיפור שמגיע נקרא ומתווסף לאתר כפי שנכתב, בשפה שבה נכתב.",s3h:"יוצא לאור כספר",s3p:"כשכל הסיפורים ייאספו, הם יודפסו כספר ויימסרו למשפחה ולחברים.",formSoon:"הקישור לטופס יתווסף בקרוב.",emailNote:"תמונות נוספות, סיפורים או הצעות אפשר לשלוח גם למייל:",footer:"האתר נבנה באהבה על ידי חבריו של ייטב.",dedic:"הספר הזה נכתב בידי האנשים שאהבו אותו.",contents:"סיפורים"},
+  en:{dir:"ltr",brand:"סיפורים מהלב",siteTitle:"״סיפורים מהלב״",siteSub:"Telling and keeping stories in memory of Yetav Lev Halevy",navStories:"Stories",navBook:"The book",navShare:"Share a story",inMemory:"In memory of",lede:"Stories about Yetav, told by the people who loved him. Each story is kept in the language it was written in, and together they will become a book.",shareCta:"Share a story about Yetav",seeBook:"See the book",storiesTitle:"Stories",search:"Search the stories",count:n=>n===1?"1 story":`${n} stories`,noMatch:"No stories match that search.",emptyH:"The first story hasn't been written yet",emptyP:"Every memory matters, even the smallest: a moment you shared, something he said, something that made him laugh.",more:"Read the whole story",less:"Show less",back:"Back to all stories",bookTitle:"The book",bookSub:"How the stories will look in print, on A5 pages.",download:"Download the book for printing",dlHint:"On the page that opens, choose Print, then Save as PDF.",formAlt:"Form not loading?",formAltLink:"Open it in a new window",dlNo:"Downloading isn't available here. Open this page in a browser on a computer.",dlSaved:"Saved. Open the file and choose Print, then Save as PDF.",bookEmpty:"The stories will appear here once they're collected.",howTitle:"How to share a story",s1h:"Write",s1p:"Fill in a short form: your name, how you knew Yetav, and your story, in Hebrew or English. You can add a photo.",s2h:"We add it",s2p:"Every story is read and added to the site as written, in the language it was written in.",s3h:"It becomes a book",s3p:"Once the stories are gathered, they'll be printed as a book for his family and friends.",formSoon:"The form link will be added soon.",emailNote:"You can also send more photos, stories or suggestions by email:",footer:"Made with love by Yetav's friends.",dedic:"This book was written by the people who loved him.",contents:"Stories"}
+};
+const NAME = {he:"רפ״ק ייטב לב הלוי",en:"Yetav Lev Halevy"};
+
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const isHe = s => /[֐-׿]/.test(String(s).slice(0,400));
+const paras = s => String(s ?? "").split(/\n\s*\n|\r?\n/).map(p => p.trim()).filter(Boolean);
+const safeImg = u => /^(photos\/[\w.-]+|data:image\/)/.test(String(u || "")) ? u : "";
+const photosOf = s => (Array.isArray(s.photos) ? s.photos : s.photo ? [s.photo] : []).map(safeImg).filter(Boolean);
+const $ = id => document.getElementById(id);
+
+let lang = "he";
+try { const v = localStorage.getItem("yl-lang"); if (v === "en" || v === "he") lang = v; } catch(e) {}
+
+function applyLang(){
+  const t = T[lang];
+  document.documentElement.lang = lang;
+  document.documentElement.dir = t.dir;
+  document.querySelectorAll("[data-t]").forEach(el => { const v = t[el.dataset.t]; if (typeof v === "string") el.textContent = v; });
+  $("langBtn").textContent = lang === "he" ? "English" : "עברית";
+  $("langBtn").setAttribute("aria-label", lang === "he" ? "Switch to English" : "מעבר לעברית");
+  $("q").placeholder = t.search; $("q").setAttribute("aria-label", t.search);
+  document.querySelectorAll(".shareBtn").forEach(a => {
+    a.href = "#form";
+  });
+  $("formLink").href = FORM_URL;
+  if (!$("formFrame").src) $("formFrame").src = FORM_URL + "?embedded=true";
+  renderList(); renderBook();
+}
+
+const PAPER = ["#fffdf3","#faedcd","#e9edc9","#fefae0"];
+function storyHTML(s, i){
+  const t = T[lang], ps = paras(s.text), long = ps.join(" ").length > 700;
+  let shown = ps, acc = 0;
+  if (long) { shown = []; for (const p of ps) { const left = 480 - acc; if (left <= 0) break; shown.push(p.length > left ? p.slice(0, p.lastIndexOf(" ", left) > 0 ? p.lastIndexOf(" ", left) : left) + "…" : p); acc += p.length; } }
+  const imgs = photosOf(s);
+  const d = isHe(s.text) ? "rtl" : "ltr";
+  return `<article class="story" dir="${d}" lang="${d === "rtl" ? "he" : "en"}" data-i="${i}" tabindex="0" role="button" aria-haspopup="dialog" aria-label="${esc(t.more)}: ${esc(s.name)}">
+    ${imgs.map(u => `<img src="${esc(u)}" alt="" loading="lazy">`).join("")}
+    <div class="text">${shown.map(p => `<p>${esc(p)}</p>`).join("")}</div>
+    ${long ? `<p dir="${t.dir}"><span class="more">${esc(t.more)}</span></p>` : ""}
+    <footer><span class="who">${esc(s.name)}</span>${s.relation ? ` <span class="rel">· ${esc(s.relation)}</span>` : ""}</footer>
+  </article>`;
+}
+
+let lastCard = null;
+function openStory(i, card){
+  const s = STORIES[i]; if (!s) return;
+  const d = isHe(s.text) ? "rtl" : "ltr", dlg = $("reader");
+  lastCard = card || null;
+  $("backTxt").textContent = T[lang].back;
+  $("readerNote").innerHTML = `<article class="story" dir="${d}" lang="${d === "rtl" ? "he" : "en"}" style="background:${PAPER[i % 4]}"><div class="body">
+    ${photosOf(s).map(u => `<img src="${esc(u)}" alt="">`).join("")}
+    <div class="text">${paras(s.text).map(p => `<p>${esc(p)}</p>`).join("")}</div>
+    <footer><span class="who" id="readerWho">${esc(s.name)}</span>${s.relation ? ` <span class="rel">· ${esc(s.relation)}</span>` : ""}</footer>
+  </div></article>`;
+  document.documentElement.classList.add("lock");
+  try { dlg.showModal(); } catch(e) { dlg.setAttribute("open", ""); }
+  $("readerBack").focus();
+}
+function closeStory(){
+  const dlg = $("reader");
+  if (dlg.open) { try { dlg.close(); } catch(e) { dlg.removeAttribute("open"); } }
+}
+
+function renderList(){
+  const t = T[lang], q = $("q").value.trim().toLowerCase();
+  const items = STORIES.map((s,i) => [s,i]).filter(([s]) => !q || [s.name,s.relation,s.text].join(" ").toLowerCase().includes(q));
+  $("count").textContent = STORIES.length ? t.count(STORIES.length) : "";
+  $("q").hidden = !STORIES.length;
+  if (!STORIES.length) {
+    $("list").innerHTML = `<div class="empty"><h3>${esc(t.emptyH)}</h3><p>${esc(t.emptyP)}</p><a class="btn main" href="#form">${esc(t.shareCta)}</a></div>`;
+    return;
+  }
+  $("list").innerHTML = items.length ? `<div class="stories">${items.map(([s,i]) => storyHTML(s,i)).join("")}</div>` : `<p class="count">${esc(t.noMatch)}</p>`;
+}
+
+function renderBook(){
+  const t = T[lang];
+  let n = 1;
+  const pages = [`<div class="page title"><div><span style="font-size:13px;color:#5d5a60">לזכרו של · In memory of</span><b style="margin-top:14px">רפ״ק ייטב לב הלוי</b><i>Yetav Lev Halevy</i></div></div>`,
+    `<div class="page title"><div dir="rtl" style="font-size:15px">${esc(T.he.dedic)}</div><div dir="ltr" style="font-size:15px;margin-top:10px">${esc(T.en.dedic)}</div><span class="num">${n++}</span></div>`];
+  STORIES.forEach(s => {
+    const d = isHe(s.text) ? "rtl" : "ltr";
+    pages.push(`<div class="page" dir="${d}"><div class="ph">${esc(s.name)}</div>${s.relation ? `<div class="by">${esc(s.relation)}</div>` : ""}${paras(s.text).map(p => `<p style="margin:0 0 .7em">${esc(p)}</p>`).join("")}<div class="fade"></div><span class="num">${n++}</span></div>`);
+  });
+  if (!STORIES.length) pages.push(`<div class="page title"><div style="color:#5d5a60">${esc(t.bookEmpty)}</div></div>`);
+  $("shelf").innerHTML = pages.join("");
+}
+
+
+function route(){
+  const book = location.hash === "#book";
+  $("bookView").hidden = !book; $("storiesView").hidden = book;
+  document.querySelectorAll("nav a").forEach(a => a.toggleAttribute("aria-current", a.getAttribute("href") === (book ? "#book" : (location.hash === "#share" || location.hash === "#form") ? "#share" : "#stories")));
+  if (location.hash === "#book" || location.hash === "#stories") document.getElementById(book ? "bookView" : "storiesView").scrollIntoView({block:"start"});
+}
+
+$("langBtn").addEventListener("click", () => { lang = lang === "he" ? "en" : "he"; try { localStorage.setItem("yl-lang", lang); } catch(e) {} applyLang(); });
+$("q").addEventListener("input", renderList);
+$("list").addEventListener("click", e => { const c = e.target.closest(".story[data-i]"); if (c && !e.target.closest("a")) openStory(+c.dataset.i, c); });
+$("list").addEventListener("keydown", e => { if (e.key !== "Enter" && e.key !== " ") return; const c = e.target.closest(".story[data-i]"); if (!c) return; e.preventDefault(); openStory(+c.dataset.i, c); });
+$("readerBack").addEventListener("click", closeStory);
+$("reader").addEventListener("click", e => { if (e.target === $("reader")) closeStory(); });
+$("reader").addEventListener("close", () => { document.documentElement.classList.remove("lock"); $("readerNote").innerHTML = ""; if (lastCard && document.body.contains(lastCard)) lastCard.focus(); });
+/* ===== Opening photos live in hero.json beside this page: {"photos":["photos/hero-1.jpg", ...]} or [{"src":"photos/hero-1.jpg","pos":"50% 30%"}] ===== */
+let slide = 0, timer = 0;
+const still = matchMedia("(prefers-reduced-motion: reduce)");
+function show(n){
+  const imgs = $("slides").children, dots = $("dots").children;
+  if (!imgs.length) return;
+  slide = (n + imgs.length) % imgs.length;
+  [...imgs].forEach((x,k) => x.classList.toggle("on", k === slide));
+  [...dots].forEach((x,k) => x.setAttribute("aria-current", k === slide ? "true" : "false"));
+}
+function play(){ clearInterval(timer); if ($("slides").children.length > 1 && !still.matches) timer = setInterval(() => { if (!document.hidden) show(slide + 1); }, 6000); }
+fetch("hero.json", {cache:"no-store"}).then(r => r.ok ? r.json() : null).then(j => {
+  const list = (j && Array.isArray(j.photos) ? j.photos : []).map(p => typeof p === "string" ? {src:p} : p || {}).filter(p => safeImg(p.src));
+  if (!list.length) return;
+  $("slides").innerHTML = list.map((p,k) => `<img src="${esc(p.src)}" alt="" ${k ? 'loading="lazy"' : ""} style="object-position:${esc(/^[\d.% a-z]+$/i.test(p.pos || "") ? p.pos : "50% 35%")}">`).join("");
+  $("dots").innerHTML = list.length > 1 ? list.map((p,k) => `<button type="button" aria-label="${k + 1}" data-k="${k}"></button>`).join("") : "";
+  $("pics").hidden = false; $("heroGrid").classList.remove("solo");
+  show(0); play();
+}).catch(() => {});
+$("dots").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; show(+b.dataset.k); play(); });
+window.addEventListener("hashchange", route);
+applyLang(); route();
+fetch("stories.json", {cache:"no-store"}).then(r => r.ok ? r.json() : null).then(j => {
+  if (j && Array.isArray(j.stories)) { STORIES = j.stories.filter(x => x && x.text); renderList(); renderBook(); }
+}).catch(() => {});
+}
+</script>
+</body>
+</html>
